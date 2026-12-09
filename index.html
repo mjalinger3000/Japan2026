@@ -45,6 +45,7 @@
   .stay{color:var(--mist);margin:0 0 20px;font-size:15px}
   .stay b{color:var(--ink);font-weight:500}
   .wx{color:var(--mist);margin:-12px 0 20px;font-size:15px}.wx b{color:var(--ink);font-weight:500}
+  .stamp{color:var(--mist);font-size:13px;margin:6px 0 0;font-variant-numeric:tabular-nums}
   .wxsum{color:var(--mist);font-size:14px;margin:8px 0 0}.wxsum b{color:var(--ink);font-weight:500}
 
   .stops{list-style:none;margin:0;padding:0;position:relative}
@@ -68,7 +69,8 @@
 <header>
   <h1>Japan, Dec 14–21</h1>
   <p>Three of us. Land Haneda 5:45 PM on the 14th, fly out of Haneda 4:50 PM on the 21st. Tokyo → Kyoto → Tokyo. Tap a day.</p>
-  <p class="wxsum"><b>Weather:</b> Rain on arrival Monday, then clear and cold in Tokyo: highs around 50°F, lows in the upper 30s. The Kyoto days aren’t in range yet; expect about 52° / 37°F. Forecast from Weathernews, as of Dec 8.</p>
+  <p class="stamp" id="stamp">Updated Dec 8 · 10:47 PM ET</p>
+  <p class="wxsum"><b>Weather:</b> Rain on arrival Monday, a dry and chilly Tuesday in Tokyo, then rain likely Thursday as you reach Kyoto; the weekend turns wet from Saturday night into Monday (Dec 20–21 is still a long-range guess). Highs 45–59°F, lows 37–50°F. Forecast from WeatherBug (Dec 14–17), The Weather Network (Kyoto, Dec 18–20) and Weather25 (Tokyo, Dec 20–21), as of Dec 8.</p>
 </header>
 
 <nav aria-label="Days">
@@ -100,7 +102,7 @@
 </main>
 
 <script>
-const WX = {"14": "<b>Forecast:</b> rain likely (60%) · 54° / 46°F. Have an umbrella handy for arrival.", "15": "<b>Forecast:</b> clear · 50° / 39°F", "16": "<b>Forecast:</b> mostly cloudy, 30% chance of rain · 50° / 36°F", "17": "<b>Forecast:</b> not out yet. Typical for Kyoto in mid-December: about 52° / 37°F", "18": "<b>Forecast:</b> not out yet. Typical for Kyoto in mid-December: about 52° / 37°F", "19": "<b>Forecast:</b> not out yet. Typical for Kyoto in mid-December: about 52° / 37°F; Arashiyama runs a little colder", "20": "<b>Forecast:</b> not out yet. Typical: about 52° / 35°F at dawn in Arashiyama, 54° / 41°F in Tokyo", "21": "<b>Forecast:</b> not out yet. Typical for Tokyo in mid-December: about 54° / 41°F"};
+const WX = {"14": "<b>Forecast:</b> Cloudy with rain likely, 75% chance of rain · 53° / 46°F. Umbrella for arrival.", "15": "<b>Forecast:</b> Partly cloudy · 49° / 37°F. Chilly; bring layers.", "16": "<b>Forecast:</b> Partly cloudy, rain possible tonight, 50% chance of rain · 51° / 44°F", "17": "<b>Forecast:</b> Cloudy with rain likely, 70% chance of rain · 55° / 50°F. Umbrella for Fushimi Inari.", "18": "<b>Forecast:</b> Mix of sun and clouds, 30% chance of rain · 59° / 48°F", "19": "<b>Forecast:</b> Cloudy, rain arriving tonight, 100% chance of rain · 54° / 46°F", "20": "<b>Forecast:</b> Rain in both places, 100% chance of rain in Kyoto · Arashiyama AM: 55°/48°F; Tokyo: 48°/45°F. Rain gear for the bamboo grove.", "21": "<b>Forecast:</b> Light rain · 45° / 43°F. Long-range outlook; likely to change."};
 const DAYS = [
  {
   "dow": "Mon",

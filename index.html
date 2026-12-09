@@ -1,0 +1,901 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Japan, Dec 14–21</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: a rail line runs the page — one long timeline of days, chaptered by city, each day a stop list beside its to-scale map. */
+:root {
+  --bg: #F6F7F9; --surface: #FFFFFF; --fg: #1A2231; --muted: #5D6778; --rule: #DDE1E8;
+  --accent: #C93A2A;
+  --tokyo: #2E4C8F; --hakone: #2F7A57; --kyoto: #8A3F7A;
+  --sky: #DCE6F2; --sun: #F0B24A; --far: #A9B8CC; --near: #8597B0; --water: #B9CCE0; --ink-art: #2A3550; --snow: #FFFFFF; --torii: #C93A2A;
+  --night: #1E2A44; --night-far: #33426A; --night-win: #F2D27A; --glow: #F6C35A;
+  --display: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  --body: "Zen Kaku Gothic New", "Hiragino Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121722; --surface: #1A2130; --fg: #E7EAF0; --muted: #9AA4B5; --rule: #2C3547;
+  --accent: #EE6A57; --tokyo: #7E9BE0; --hakone: #63BE90; --kyoto: #CB84BB;
+  --sky: #24314A; --sun: #E3A443; --far: #3A4A66; --near: #2F3D57; --water: #2B3B57; --ink-art: #0E1420; --snow: #DCE3EE; --torii: #E25845;
+  --night: #0E1526; --night-far: #24314F; --night-win: #E9C668; --glow: #E9B652;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121722; --surface: #1A2130; --fg: #E7EAF0; --muted: #9AA4B5; --rule: #2C3547;
+  --accent: #EE6A57; --tokyo: #7E9BE0; --hakone: #63BE90; --kyoto: #CB84BB;
+  --sky: #24314A; --sun: #E3A443; --far: #3A4A66; --near: #2F3D57; --water: #2B3B57; --ink-art: #0E1420; --snow: #DCE3EE; --torii: #E25845;
+  --night: #0E1526; --night-far: #24314F; --night-win: #E9C668; --glow: #E9B652;
+  color-scheme: dark; }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+.wrap { max-width: 1040px; margin: 0 auto }
+a { color: var(--accent) }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; text-wrap: balance; margin: 0; line-height: 1.15 }
+
+/* hero */
+.hero { padding-block: 40px 8px; display: grid; gap: 8px }
+.kicker { margin: 0; color: var(--muted); font-size: 15px }
+.hero h1 { font-size: clamp(36px, 7vw, 64px); letter-spacing: -0.01em }
+.hero .sub { margin: 0; font-size: 18px; color: var(--muted); max-width: 60ch }
+.routebox { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 12px 12px 4px; margin-top: 20px }
+.route { display: block; width: 100%; height: auto }
+.route-v { display: none; max-width: 360px; margin: 0 auto }
+@media (max-width: 600px) { .route:not(.route-v) { display: none } .route-v { display: block } }
+.stn { font-family: var(--display); font-weight: 800; font-size: 26px; fill: var(--fg) }
+.stn-sm { font-family: var(--display); font-weight: 800; font-size: 22px; fill: var(--fg) }
+.stn-sub { font-size: 13px; fill: var(--muted) }
+.leg { font-size: 13px; fill: var(--muted); font-weight: 500 }
+.tiny { font-size: 11px; fill: var(--muted) }
+.flights { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px }
+.flight { border-top: 3px solid var(--fg); padding-top: 8px }
+.flight b { display: block; font-size: 15px }
+.flight span { color: var(--muted); font-size: 14px }
+
+/* at a glance */
+.glance { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-block: 28px 8px }
+.glance a { text-decoration: none; color: var(--fg); border-top: 5px solid var(--line); padding: 8px 4px 6px; display: grid; gap: 0; text-align: center; border-radius: 0 0 8px 8px; background: var(--surface) }
+.glance a:hover { background: var(--rule) }
+.g-dow { font-size: 12px; color: var(--muted) }
+.g-d { font-family: var(--display); font-weight: 800; font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums }
+.g-city { font-size: 11px; color: var(--muted) }
+@media (max-width: 520px) { .glance { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+
+/* chapters */
+.chapter { margin-top: 56px; display: grid; gap: 14px }
+.artwrap { margin: 0; border-radius: 16px; overflow: hidden; line-height: 0 }
+.art { display: block; width: 100%; height: auto; max-width: 100% }
+.chapter-head { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: baseline; border-bottom: 4px solid var(--line); padding-bottom: 10px }
+.chapter-head .jp { grid-row: span 2; font-family: var(--display); font-weight: 800; font-size: 44px; color: var(--line); line-height: 1 }
+.chapter-head h2 { font-size: 30px }
+.chapter-head p { margin: 0; color: var(--muted) }
+
+/* day */
+.day { margin-top: 32px; scroll-margin-top: 16px }
+.day-head { display: flex; gap: 18px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 18px }
+.date { display: flex; gap: 10px; align-items: flex-end; margin: 0 }
+.dnum { font-family: var(--display); font-weight: 800; font-size: 56px; line-height: .9; color: var(--line); font-variant-numeric: tabular-nums }
+.dmeta { font-size: 13px; color: var(--muted); line-height: 1.35; padding-bottom: 4px }
+.day-title { min-width: 0 }
+.daylabel { margin: 0; font-size: 13px; color: var(--muted); letter-spacing: .04em }
+.day-title h3 { font-size: 26px }
+.day-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; align-items: start }
+@media (max-width: 760px) { .day-grid { grid-template-columns: minmax(0, 1fr) } .day-side { order: -1 } }
+
+.stops { list-style: none; margin: 0; padding: 0; position: relative }
+.stops::before { content: ""; position: absolute; left: 15px; top: 16px; bottom: 16px; width: 4px; background: var(--line); border-radius: 2px; opacity: .9 }
+.stops li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; padding-bottom: 20px; position: relative }
+.num { width: 34px; height: 34px; border-radius: 50%; background: var(--bg); border: 4px solid var(--line); display: grid; place-items: center; font-weight: 700; font-size: 14px; position: relative; z-index: 1; font-variant-numeric: tabular-nums }
+.stop-body { min-width: 0; padding-top: 2px }
+.when { margin: 0; font-size: 13px; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums }
+.stop-body h4 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3 }
+.note { margin: 4px 0 6px; max-width: 62ch; color: var(--fg) }
+.plink { font-size: 14px; font-weight: 500 }
+
+.day-side { display: grid; gap: 10px; min-width: 0 }
+.daymap { width: 100%; height: auto; max-width: 100%; display: block; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px }
+.grid { stroke: var(--rule); stroke-width: 1 }
+.mapnum { font-family: var(--body); font-weight: 700; font-size: 11px; fill: var(--fg) }
+.scale { stroke: var(--muted); stroke-width: 1.5 }
+.scalelab { font-size: 11px; fill: var(--muted) }
+.routelink { font-size: 14px; font-weight: 500 }
+.stay { margin: 4px 0 0; font-size: 14px; color: var(--muted); border-left: 4px solid var(--line); padding-left: 10px }
+.stay span { display: block; color: var(--fg); font-weight: 700 }
+
+
+/* overnight on the timeline */
+.stn-hotel { font-size: 13px; font-weight: 700; fill: var(--fg) }
+.tonight-pill { margin: 6px 0 0; display: inline-flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 700; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 12px 2px 4px }
+.tonight-pill span { background: var(--line); color: var(--bg); border-radius: 999px; padding: 0 8px; font-size: 12px }
+.num.hotel { background: var(--line); color: var(--bg); border-radius: 8px; display: flex; align-items: center; justify-content: center; line-height: 1 }
+.overnight .stop-body { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 10px 14px 12px; margin-top: -4px }
+.overnight .alt { margin: 0 0 6px; font-size: 14px; color: var(--muted) }
+.hotelnum { fill: var(--bg) }
+.maplegend { margin: 0; font-size: 13px; color: var(--muted) }
+
+/* hotels */
+.hotels { margin-top: 72px; scroll-margin-top: 16px }
+.hotels > h2 { font-size: 34px }
+.lede { color: var(--muted); max-width: 62ch; margin: 8px 0 0 }
+.jump { margin: 4px 0 0; font-weight: 500 }
+.hcity { margin-top: 32px }
+.hcity-head { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; border-bottom: 4px solid var(--line); padding-bottom: 8px; margin-bottom: 16px }
+.hcity-head h3 { font-size: 26px; color: var(--line) }
+.hcity-head p { margin: 0; color: var(--muted) }
+.hgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px }
+.hotel { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0 }
+.hotel.is-pick { border: 2px solid var(--line) }
+.hotel h4 { margin: 0; font-size: 18px; line-height: 1.3 }
+.hotel p { margin: 0; font-size: 15px }
+.hotel .area { color: var(--muted); font-size: 13px }
+.hotel .know { color: var(--muted); font-size: 14px; flex: 1 }
+.pick { align-self: flex-start; background: var(--line); color: var(--bg); font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px }
+
+/* closing notes */
+.notes { margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; border-top: 1px solid var(--rule); padding-top: 28px }
+.notes h2 { font-size: 24px; margin-bottom: 10px }
+.notes ul, .notes ol { margin: 0; padding-left: 20px; display: grid; gap: 6px }
+.notes p { margin: 0 0 8px }
+.foot { margin-top: 40px; color: var(--muted); font-size: 13px }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <p class="kicker">Our family trip, December 2026</p>
+  <h1>Japan, December 14–21</h1>
+  <p class="sub">Eight days: Tokyo's neon, shrines and winter lights, then the temples, gardens and lantern-lit lanes of Kyoto, and back to Tokyo for a last night.</p>
+  <div class="routebox"><svg class="route route-h" viewBox="0 0 760 230" role="img" aria-label="Route map: Tokyo to Kyoto and back to Tokyo">
+<path d="M640,110 C520,170 300,170 140,110" fill="none" stroke="var(--kyoto)" stroke-width="7" stroke-linecap="round"/>
+<path d="M140,110 C300,40 520,40 640,110" fill="none" stroke="var(--tokyo)" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 12"/>
+<g><polygon points="420,214 450,186 480,214" fill="var(--muted)"/><polygon points="450,186 458,194 442,194" fill="var(--bg)"/><text x="450" y="228" text-anchor="middle" class="tiny">Mt. Fuji, seen from the train</text></g>
+<circle cx="640" cy="110" r="13" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="5"/>
+<text x="662" y="102" class="stn">Tokyo</text><text x="662" y="122" class="stn-sub">Dec 14–17 &amp; 20</text><text x="662" y="140" class="stn-sub">4 nights</text><text x="750" y="162" text-anchor="end" class="stn-hotel">Grand Prince, Shinagawa</text>
+<circle cx="140" cy="110" r="13" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="5"/>
+<text x="118" y="102" text-anchor="end" class="stn">Kyoto</text><text x="118" y="122" text-anchor="end" class="stn-sub">Dec 17–20</text><text x="118" y="140" text-anchor="end" class="stn-sub">3 nights</text><text x="118" y="160" text-anchor="end" class="stn-hotel">Two Airbnbs</text>
+<text x="390" y="176" class="leg" text-anchor="middle">Shinkansen out Thursday, about 2 hr 10 min</text>
+<text x="390" y="36" class="leg" text-anchor="middle">Shinkansen back Sunday</text>
+</svg><svg class="route route-v" viewBox="0 0 360 380" role="img" aria-label="Route map: Tokyo to Kyoto and back to Tokyo">
+<path d="M250,56 C200,140 140,240 110,320" fill="none" stroke="var(--kyoto)" stroke-width="7" stroke-linecap="round"/>
+<path d="M110,320 C240,370 330,220 250,56" fill="none" stroke="var(--tokyo)" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12"/>
+<circle cx="250" cy="56" r="12" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="5"/>
+<text x="230" y="44" text-anchor="end" class="stn">Tokyo</text><text x="230" y="64" text-anchor="end" class="stn-sub">Dec 14–17 &amp; 20</text><text x="230" y="82" text-anchor="end" class="stn-hotel">Grand Prince, Shinagawa</text>
+<circle cx="110" cy="320" r="12" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="5"/>
+<text x="90" y="314" text-anchor="end" class="stn">Kyoto</text><text x="90" y="334" text-anchor="end" class="stn-sub">Dec 17–20</text><text x="90" y="352" text-anchor="end" class="stn-hotel">Two Airbnbs</text>
+<text x="150" y="190" text-anchor="end" class="leg">Shinkansen out</text>
+<text x="300" y="290" class="leg" text-anchor="middle">Back by</text><text x="300" y="306" class="leg" text-anchor="middle">Shinkansen</text>
+</svg></div>
+  <div class="flights">
+    <div class="flight"><b>Land Mon, Dec 14, 5:45 PM</b><span>Tokyo Haneda (HND). We leave Albany on the 13th.</span></div>
+    <div class="flight"><b>Fly home Mon, Dec 21, 4:50 PM</b><span>Tokyo Haneda (HND). At the terminal by 2:30.</span></div>
+    <div class="flight"><b>Weather</b><span>Usually cold and dry, mostly in the 40s °F. Early mornings in Arashiyama run colder.</span></div>
+  </div>
+  <nav class="glance" aria-label="Jump to a day"><a href="#day1" style="--line:var(--tokyo)"><span class="g-dow">Mon</span><span class="g-d">14</span><span class="g-city">Tokyo</span></a><a href="#day2" style="--line:var(--tokyo)"><span class="g-dow">Tue</span><span class="g-d">15</span><span class="g-city">Tokyo</span></a><a href="#day3" style="--line:var(--tokyo)"><span class="g-dow">Wed</span><span class="g-d">16</span><span class="g-city">Tokyo</span></a><a href="#day4" style="--line:var(--kyoto)"><span class="g-dow">Thu</span><span class="g-d">17</span><span class="g-city">Kyoto</span></a><a href="#day5" style="--line:var(--kyoto)"><span class="g-dow">Fri</span><span class="g-d">18</span><span class="g-city">Kyoto</span></a><a href="#day6" style="--line:var(--kyoto)"><span class="g-dow">Sat</span><span class="g-d">19</span><span class="g-city">Kyoto</span></a><a href="#day7" style="--line:var(--tokyo)"><span class="g-dow">Sun</span><span class="g-d">20</span><span class="g-city">Tokyo</span></a><a href="#day8" style="--line:var(--tokyo)"><span class="g-dow">Mon</span><span class="g-d">21</span><span class="g-city">Tokyo</span></a></nav>
+  <p class="jump"><a href="#stay">See where we might stay</a></p>
+</header>
+
+<div class="chapter" style="--line:var(--tokyo)">
+  <figure class="artwrap"><svg viewBox="0 0 800 220" class="art" role="img" aria-label="Illustration of the Tokyo skyline with Skytree">
+<rect width="800" height="220" fill="var(--sky)"/>
+<circle cx="640" cy="70" r="34" fill="var(--sun)"/>
+<g fill="var(--far)"><rect x="20" y="120" width="60" height="100"/><rect x="90" y="96" width="44" height="124"/><rect x="146" y="132" width="70" height="88"/><rect x="226" y="88" width="38" height="132"/><rect x="274" y="112" width="58" height="108"/><rect x="520" y="104" width="52" height="116"/><rect x="584" y="126" width="64" height="94"/><rect x="660" y="92" width="40" height="128"/><rect x="712" y="118" width="70" height="102"/></g>
+<g fill="var(--near)"><rect x="0" y="160" width="110" height="60"/><rect x="118" y="148" width="80" height="72"/><rect x="206" y="166" width="96" height="54"/><rect x="480" y="150" width="86" height="70"/><rect x="574" y="168" width="110" height="52"/><rect x="692" y="156" width="108" height="64"/></g>
+<g fill="var(--ink-art)"><polygon points="402,8 406,8 414,150 394,150"/><rect x="390" y="62" width="28" height="8" rx="2"/><rect x="386" y="84" width="36" height="10" rx="2"/><polygon points="380,220 396,140 412,140 428,220"/></g>
+<rect x="0" y="206" width="800" height="14" fill="var(--water)"/>
+</svg></figure>
+  <div class="chapter-head"><span class="jp" lang="ja">東京</span><h2>Tokyo</h2><p>Three nights in Tokyo</p></div>
+</div>
+<section class="day" id="day1" style="--line:var(--tokyo)">
+  <header class="day-head">
+    <p class="date"><span class="dnum">14</span><span class="dmeta">Monday<br>Dec 14, 2026</span></p>
+    <div class="day-title"><p class="daylabel">Day 1 of 8</p><h3>Arrive Tokyo</h3><p class="tonight-pill" style="--line:var(--tokyo)"><span>Tonight</span> Grand Prince Hotel Shin Takanawa</p></div>
+  </header>
+  <div class="day-grid">
+    <ol class="stops"><li>
+  <span class="num" style="--line:var(--tokyo)">1</span>
+  <div class="stop-body">
+    <p class="when">5:45 PM</p>
+    <h4>Land at Haneda</h4>
+    <p class="note">Immigration and bags usually take about an hour. Suica on your phones, eSIM on, then the Keikyu line to Shinagawa (about 15–20 min) and a 7-minute walk to the hotel.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Haneda%20Airport%20Terminal%203" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">2</span>
+  <div class="stop-body">
+    <p class="when">7:00 PM</p>
+    <h4>Mirumi check at Tsutaya</h4>
+    <p class="note">If you have the energy after immigration: Haneda&#x27;s Tsutaya bookstore (HANEDA Terminal TSUTAYA BOOKS) is in Terminal 2, 4th floor, international departure lobby, open until 8 PM. If you land at Terminal 3, a free shuttle bus links the terminals, and the Keikyu line to Shinagawa also stops at Terminal 2, so it&#x27;s on the way. Tsutaya only stocks Mirumi at some stores, so ask staff. If it&#x27;s there, you can buy it now or wait for the departure-day check.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=HANEDA%20Terminal%20TSUTAYA%20BOOKS%20Terminal%202" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">3</span>
+  <div class="stop-body">
+    <p class="when">7:45 PM</p>
+    <h4>Dinner around Shinagawa Station</h4>
+    <p class="note">Keep the first night easy: ramen or yakitori near the station, a few minutes from the hotel. Stay up until 10 to shorten jet lag.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Shinagawa%20Station" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li class="overnight">
+  <span class="num hotel" style="--line:var(--tokyo)">H</span>
+  <div class="stop-body">
+    <p class="when">Overnight</p>
+    <h4>Grand Prince Hotel Shin Takanawa</h4>
+    <p class="note">Shinagawa, a 7-minute walk from the station. Night 1 of 3.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Grand%20Prince%20Hotel%20Shin%20Takanawa" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li></ol>
+    <aside class="day-side">
+      <svg class="daymap" viewBox="0 0 340 210" role="img" aria-label="Map of the day's 4 stops, drawn to scale"><line x1="0" y1="0" x2="0" y2="210" class="grid"/><line x1="34" y1="0" x2="34" y2="210" class="grid"/><line x1="68" y1="0" x2="68" y2="210" class="grid"/><line x1="102" y1="0" x2="102" y2="210" class="grid"/><line x1="136" y1="0" x2="136" y2="210" class="grid"/><line x1="170" y1="0" x2="170" y2="210" class="grid"/><line x1="204" y1="0" x2="204" y2="210" class="grid"/><line x1="238" y1="0" x2="238" y2="210" class="grid"/><line x1="272" y1="0" x2="272" y2="210" class="grid"/><line x1="306" y1="0" x2="306" y2="210" class="grid"/><line x1="340" y1="0" x2="340" y2="210" class="grid"/><line x1="0" y1="0" x2="340" y2="0" class="grid"/><line x1="0" y1="30" x2="340" y2="30" class="grid"/><line x1="0" y1="60" x2="340" y2="60" class="grid"/><line x1="0" y1="90" x2="340" y2="90" class="grid"/><line x1="0" y1="120" x2="340" y2="120" class="grid"/><line x1="0" y1="150" x2="340" y2="150" class="grid"/><line x1="0" y1="180" x2="340" y2="180" class="grid"/><line x1="0" y1="210" x2="340" y2="210" class="grid"/><path d="M194.7,164.0 L207.2,161.8 L137.3,28.0 L132.8,32.0" fill="none" stroke="var(--tokyo)" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/><line x1="194.7" y1="164.0" x2="187.7" y2="165.3" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="194.7" cy="164.0" r="3.5" fill="var(--tokyo)"/><line x1="207.2" y1="161.8" x2="214.3" y2="160.5" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="207.2" cy="161.8" r="3.5" fill="var(--tokyo)"/><line x1="137.3" y1="28.0" x2="145.2" y2="21.0" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="137.3" cy="28.0" r="3.5" fill="var(--tokyo)"/><line x1="132.8" y1="32.0" x2="124.9" y2="38.9" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="132.8" cy="32.0" r="3.5" fill="var(--tokyo)"/><circle cx="187.7" cy="165.3" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="187.7" y="169.3" text-anchor="middle" class="mapnum">1</text><circle cx="214.3" cy="160.5" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="214.3" y="164.5" text-anchor="middle" class="mapnum">2</text><circle cx="145.2" cy="21.0" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="145.2" y="25.0" text-anchor="middle" class="mapnum">3</text><rect x="113.9" y="27.9" width="22" height="22" rx="5" fill="var(--tokyo)"/><text x="124.9" y="42.9" text-anchor="middle" class="mapnum hotelnum">H</text><line x1="14" y1="198" x2="91.4" y2="198" class="scale"/><line x1="14" y1="194" x2="14" y2="202" class="scale"/><line x1="91.4" y1="194" x2="91.4" y2="202" class="scale"/><text x="97.4" y="202" class="scalelab">5 km</text><text x="330" y="202" text-anchor="end" class="scalelab">N ↑</text></svg>
+      <p class="maplegend">Numbers are the day's stops; <b>H</b> is where we sleep.</p>
+      <a class="routelink" href="https://www.google.com/maps/dir/?api=1&amp;origin=Haneda%20Airport%20Terminal%203&amp;destination=Grand%20Prince%20Hotel%20Shin%20Takanawa&amp;waypoints=HANEDA%20Terminal%20TSUTAYA%20BOOKS%20Terminal%202%7CShinagawa%20Station" target="_blank" rel="noopener">Open this day's route in Google Maps</a>
+    </aside>
+  </div>
+</section>
+<section class="day" id="day2" style="--line:var(--tokyo)">
+  <header class="day-head">
+    <p class="date"><span class="dnum">15</span><span class="dmeta">Tuesday<br>Dec 15, 2026</span></p>
+    <div class="day-title"><p class="daylabel">Day 2 of 8</p><h3>Asakusa, Kuramae &amp; Kagurazaka</h3><p class="tonight-pill" style="--line:var(--tokyo)"><span>Tonight</span> Grand Prince Hotel Shin Takanawa</p></div>
+  </header>
+  <div class="day-grid">
+    <ol class="stops"><li>
+  <span class="num" style="--line:var(--tokyo)">1</span>
+  <div class="stop-body">
+    <p class="when">8:00 AM</p>
+    <h4>Tsukiji Outer Market</h4>
+    <p class="note">Sushi and tamagoyaki breakfast from the stalls.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Tsukiji%20Outer%20Market" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">2</span>
+  <div class="stop-body">
+    <p class="when">9:15 AM</p>
+    <h4>Sensō-ji, Asakusa</h4>
+    <p class="note">Kaminarimon gate and Nakamise street before the crowds build. The Kiriko workshop is a short walk away.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Senso-ji%20Asakusa" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">3</span>
+  <div class="stop-body">
+    <p class="when">10:15 AM</p>
+    <h4>Edo Kiriko glass workshop</h4>
+    <p class="note">Confirmed: 10:15, 90-minute course, 3 adults, at Sokichi. Reference 7619-D333. Contact kiriko@sokichi.co.jp or 03-6802-8948. Takao&#x27;s pick: cut a pattern into your own glass and take it home.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Sokichi%20Kiriko%20Workshop%20Asakusa" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">4</span>
+  <div class="stop-body">
+    <p class="when">12:00 PM</p>
+    <h4>Conveyor-belt sushi at Kura Sushi</h4>
+    <p class="note">The chain&#x27;s global flagship, on the 4th floor of Asakusa ROX. Plates ride past on the belt, you order extras on a touch screen (English available), and every five plates earns a turn at the Bikkura-pon prize game. Festival-themed decor with stall games. Open 11–23.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Kura%20Sushi%20Global%20Flagship%20Asakusa%20ROX" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">5</span>
+  <div class="stop-body">
+    <p class="when">1:15 PM</p>
+    <h4>Kappabashi kitchen street</h4>
+    <p class="note">Ten minutes&#x27; walk west of Sensō-ji: blocks of shops selling knives, ceramics, cast iron and the plastic food samples restaurants display. The best gift stop of the trip. Most shops close around 5.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Kappabashi%20Dougu%20Street" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">6</span>
+  <div class="stop-body">
+    <p class="when">2:30 PM</p>
+    <h4>Kakimori stationery, Kuramae</h4>
+    <p class="note">About 20 minutes&#x27; walk south of Kappabashi, or one stop on the Asakusa line to Kuramae. A much-loved stationery shop where you build your own notebook: pick the covers, paper and binding, and they put it together while you wait. Also fountain-pen inks, dip pens and paper goods. Opens at noon on weekdays; it closes in the early evening and is shut on Mondays.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Kakimori%20Kuramae" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">7</span>
+  <div class="stop-body">
+    <p class="when">3:45 PM</p>
+    <h4>Kagurazaka at dusk</h4>
+    <p class="note">Takao&#x27;s favorite neighborhood, about 20 minutes on the Oedo line, direct from Kuramae to Iidabashi. Wander the stone-paved lanes off the main slope, with small shops, hidden restaurants and a tiny shrine. Sunset is 4:28, so you arrive as the lanterns come on.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Kagurazaka%20Tokyo" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">8</span>
+  <div class="stop-body">
+    <p class="when">6:30 PM</p>
+    <h4>Dinner at 1899 Ochanomizu</h4>
+    <p class="note">Takao&#x27;s pick: seasonal dishes cooked with Japanese tea. Two stops from Iidabashi on the Chuo-Sobu line, then about 30 minutes home. Reserve once you’re in Japan.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=1899%20Ochanomizu" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li class="overnight">
+  <span class="num hotel" style="--line:var(--tokyo)">H</span>
+  <div class="stop-body">
+    <p class="when">Overnight</p>
+    <h4>Grand Prince Hotel Shin Takanawa</h4>
+    <p class="note">Shinagawa, a 7-minute walk from the station. Night 2 of 3.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Grand%20Prince%20Hotel%20Shin%20Takanawa" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li></ol>
+    <aside class="day-side">
+      <svg class="daymap" viewBox="0 0 340 210" role="img" aria-label="Map of the day's 9 stops, drawn to scale"><line x1="0" y1="0" x2="0" y2="210" class="grid"/><line x1="34" y1="0" x2="34" y2="210" class="grid"/><line x1="68" y1="0" x2="68" y2="210" class="grid"/><line x1="102" y1="0" x2="102" y2="210" class="grid"/><line x1="136" y1="0" x2="136" y2="210" class="grid"/><line x1="170" y1="0" x2="170" y2="210" class="grid"/><line x1="204" y1="0" x2="204" y2="210" class="grid"/><line x1="238" y1="0" x2="238" y2="210" class="grid"/><line x1="272" y1="0" x2="272" y2="210" class="grid"/><line x1="306" y1="0" x2="306" y2="210" class="grid"/><line x1="340" y1="0" x2="340" y2="210" class="grid"/><line x1="0" y1="0" x2="340" y2="0" class="grid"/><line x1="0" y1="30" x2="340" y2="30" class="grid"/><line x1="0" y1="60" x2="340" y2="60" class="grid"/><line x1="0" y1="90" x2="340" y2="90" class="grid"/><line x1="0" y1="120" x2="340" y2="120" class="grid"/><line x1="0" y1="150" x2="340" y2="150" class="grid"/><line x1="0" y1="180" x2="340" y2="180" class="grid"/><line x1="0" y1="210" x2="340" y2="210" class="grid"/><path d="M175.7,103.8 L208.1,28.0 L207.3,36.9 L203.5,29.8 L198.5,29.2 L199.7,45.0 L138.2,48.3 L168.6,52.3 L131.9,164.0" fill="none" stroke="var(--tokyo)" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/><circle cx="175.7" cy="103.8" r="3.5" fill="var(--tokyo)"/><line x1="208.1" y1="28.0" x2="214.1" y2="14.0" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="208.1" cy="28.0" r="3.5" fill="var(--tokyo)"/><line x1="207.3" y1="36.9" x2="218.0" y2="66.1" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="207.3" cy="36.9" r="3.5" fill="var(--tokyo)"/><line x1="203.5" y1="29.8" x2="186.0" y2="18.2" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="203.5" cy="29.8" r="3.5" fill="var(--tokyo)"/><line x1="198.5" y1="29.2" x2="215.0" y2="40.1" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="198.5" cy="29.2" r="3.5" fill="var(--tokyo)"/><line x1="199.7" y1="45.0" x2="189.0" y2="46.2" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="199.7" cy="45.0" r="3.5" fill="var(--tokyo)"/><circle cx="138.2" cy="48.3" r="3.5" fill="var(--tokyo)"/><line x1="168.6" y1="52.3" x2="163.7" y2="53.8" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="168.6" cy="52.3" r="3.5" fill="var(--tokyo)"/><circle cx="131.9" cy="164.0" r="3.5" fill="var(--tokyo)"/><circle cx="175.7" cy="103.8" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="175.7" y="107.8" text-anchor="middle" class="mapnum">1</text><circle cx="214.1" cy="14.0" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="214.1" y="18.0" text-anchor="middle" class="mapnum">2</text><circle cx="218.0" cy="66.1" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="218.0" y="70.1" text-anchor="middle" class="mapnum">3</text><circle cx="186.0" cy="18.2" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="186.0" y="22.2" text-anchor="middle" class="mapnum">4</text><circle cx="215.0" cy="40.1" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="215.0" y="44.1" text-anchor="middle" class="mapnum">5</text><circle cx="189.0" cy="46.2" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="189.0" y="50.2" text-anchor="middle" class="mapnum">6</text><circle cx="138.2" cy="48.3" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="138.2" y="52.3" text-anchor="middle" class="mapnum">7</text><circle cx="163.7" cy="53.8" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="163.7" y="57.8" text-anchor="middle" class="mapnum">8</text><rect x="120.9" y="153.0" width="22" height="22" rx="5" fill="var(--tokyo)"/><text x="131.9" y="168.0" text-anchor="middle" class="mapnum hotelnum">H</text><line x1="14" y1="198" x2="83.1" y2="198" class="scale"/><line x1="14" y1="194" x2="14" y2="202" class="scale"/><line x1="83.1" y1="194" x2="83.1" y2="202" class="scale"/><text x="89.1" y="202" class="scalelab">5 km</text><text x="330" y="202" text-anchor="end" class="scalelab">N ↑</text></svg>
+      <p class="maplegend">Numbers are the day's stops; <b>H</b> is where we sleep.</p>
+      <a class="routelink" href="https://www.google.com/maps/dir/?api=1&amp;origin=Tsukiji%20Outer%20Market&amp;destination=Grand%20Prince%20Hotel%20Shin%20Takanawa&amp;waypoints=Senso-ji%20Asakusa%7CSokichi%20Kiriko%20Workshop%20Asakusa%7CKura%20Sushi%20Global%20Flagship%20Asakusa%20ROX%7CKappabashi%20Dougu%20Street%7CKakimori%20Kuramae%7CKagurazaka%20Tokyo%7C1899%20Ochanomizu" target="_blank" rel="noopener">Open this day's route in Google Maps</a>
+    </aside>
+  </div>
+</section>
+<section class="day" id="day3" style="--line:var(--tokyo)">
+  <header class="day-head">
+    <p class="date"><span class="dnum">16</span><span class="dmeta">Wednesday<br>Dec 16, 2026</span></p>
+    <div class="day-title"><p class="daylabel">Day 3 of 8</p><h3>Harajuku, Shibuya &amp; Shinjuku</h3><p class="tonight-pill" style="--line:var(--tokyo)"><span>Tonight</span> Grand Prince Hotel Shin Takanawa</p></div>
+  </header>
+  <div class="day-grid">
+    <ol class="stops"><li>
+  <span class="num" style="--line:var(--tokyo)">1</span>
+  <div class="stop-body">
+    <p class="when">9:00 AM</p>
+    <h4>Meiji Jingu</h4>
+    <p class="note">Tokyo&#x27;s best-known shrine, reached through a quiet forest. Go early for the calm.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Meiji%20Jingu" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">2</span>
+  <div class="stop-body">
+    <p class="when">10:30 AM</p>
+    <h4>Takeshita Street, Harajuku</h4>
+    <p class="note">Straight across from the shrine&#x27;s Harajuku gate: a narrow lane of street fashion, crepes and kawaii shops.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Takeshita%20Street%20Harajuku" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">3</span>
+  <div class="stop-body">
+    <p class="when">11:15 AM</p>
+    <h4>UNIQLO Harajuku</h4>
+    <p class="note">By Harajuku Station, on the ground and basement floors of WITH HARAJUKU. It&#x27;s Uniqlo&#x27;s flagship for UT graphic tees, with a design-your-own-shirt kiosk (UTme!) on the ground floor. Opens at 11.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=UNIQLO%20Harajuku%20WITH%20HARAJUKU" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">4</span>
+  <div class="stop-body">
+    <p class="when">11:45 AM</p>
+    <h4>Optional: Snoopy pancakes at PEANUTS Cafe</h4>
+    <p class="note">Same building as Uniqlo: PEANUTS Cafe SUNNY SIDE kitchen, two floors down in WITH HARAJUKU. Fluffy rice-flour pancakes shaped like Snoopy and Charlie Brown, Snoopy latte art found only at this branch, and five rooms themed on different eras of the comic strip. Share a plate as a snack, or make it lunch and skip Ootoya. It gets busy at weekends; on a Wednesday morning you should walk straight in.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=PEANUTS%20Cafe%20SUNNY%20SIDE%20kitchen%20Harajuku" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">5</span>
+  <div class="stop-body">
+    <p class="when">12:30 PM</p>
+    <h4>Omotesando</h4>
+    <p class="note">The tree-lined avenue of flagship stores and striking architecture, an easy walk on toward Shibuya for lunch.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Omotesando%20Hills" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">6</span>
+  <div class="stop-body">
+    <p class="when">1:00 PM</p>
+    <h4>Lunch at Ootoya</h4>
+    <p class="note">Takao&#x27;s everyday favorite: balanced set meals for about $10. Skip it if the pancakes were lunch.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Ootoya%20Shibuya" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">7</span>
+  <div class="stop-body">
+    <p class="when">2:00 PM</p>
+    <h4>Shibuya Parco</h4>
+    <p class="note">Ten floors, only one of which is games. The second floor relaunched in November as a Japanese fashion showcase — CDG, Wildside Yohji Yamamoto, a records kiosk — with Ground Y on three and streetwear and Vans on five. Gallery and rooftop terrace at the top, food hall in the basement. The Nintendo and Pokémon shops are on six if anyone wants them. For stationery, Shibuya Loft is a few minutes&#x27; walk away, with a whole floor of Japanese pens, notebooks and washi tape.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Shibuya%20PARCO" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">8</span>
+  <div class="stop-body">
+    <p class="when">3:45 PM</p>
+    <h4>Shibuya Sky</h4>
+    <p class="note">Book a sunset slot on Saturday, Dec 12, before you leave; sunset is around 4:30. From the open-air roof you look straight down on the Scramble.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Shibuya%20Sky" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">9</span>
+  <div class="stop-body">
+    <p class="when">5:00 PM</p>
+    <h4>Shibuya Scramble Crossing</h4>
+    <p class="note">The famous one, right below Shibuya Sky: when the lights change, traffic stops in every direction and hundreds of people cross at once, diagonals included. Cross it a couple of times, find the Hachikō statue by the station, and watch a cycle from above at the Starbucks window inside Shibuya Tsutaya, across the street. Then two stops north on the Yamanote to Shinjuku.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Shibuya%20Scramble%20Crossing" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">10</span>
+  <div class="stop-body">
+    <p class="when">5:45 PM</p>
+    <h4>Omoide Yokocho (Memory Lane)</h4>
+    <p class="note">Two stops north of Shibuya on the Yamanote. Sixty tiny stalls jammed under the tracks, grown out of a postwar black market and thick with charcoal smoke. A walk-through for the atmosphere: stroll both lanes, peek into the counters, then go eat around the corner. Ten minutes is plenty.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Omoide%20Yokocho%20Memory%20Lane%20Shinjuku" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">11</span>
+  <div class="stop-body">
+    <p class="when">6:15 PM</p>
+    <h4>Tempura at Tsunahachi, Shinjuku</h4>
+    <p class="note">About eight minutes&#x27; walk east. A Shinjuku tempura house since 1924, with the counter seats right in front of the fryers, set meals at fair prices and English menus. No reservations at the main store, so expect a short queue at dinner time. Then walk off dinner among the neon.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Tsunahachi%20Shinjuku%20main%20store" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">12</span>
+  <div class="stop-body">
+    <p class="when">7:45 PM</p>
+    <h4>Shinjuku neon &amp; Kabukicho</h4>
+    <p class="note">After dinner, walk the east side: Yasukuni-dori and Kabukicho, Tokyo&#x27;s biggest nightlife district, are wall-to-wall neon. Look up for the giant Godzilla head peering over the Hotel Gracery on Kabukicho&#x27;s main street. Fine to stroll the main streets as a family; just ignore the touts. Shinjuku Station is 10 minutes back, then 20 on the Yamanote home.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Godzilla%20Head%20Shinjuku%20Kabukicho" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li class="overnight">
+  <span class="num hotel" style="--line:var(--tokyo)">H</span>
+  <div class="stop-body">
+    <p class="when">Overnight</p>
+    <h4>Grand Prince Hotel Shin Takanawa</h4>
+    <p class="note">Shinagawa, a 7-minute walk from the station. Night 3 of 3. Pack tonight; tomorrow the Shinkansen leaves from Shinagawa, a 7-minute walk.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Grand%20Prince%20Hotel%20Shin%20Takanawa" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li></ol>
+    <aside class="day-side">
+      <svg class="daymap" viewBox="0 0 340 210" role="img" aria-label="Map of the day's 13 stops, drawn to scale"><line x1="0" y1="0" x2="0" y2="210" class="grid"/><line x1="34" y1="0" x2="34" y2="210" class="grid"/><line x1="68" y1="0" x2="68" y2="210" class="grid"/><line x1="102" y1="0" x2="102" y2="210" class="grid"/><line x1="136" y1="0" x2="136" y2="210" class="grid"/><line x1="170" y1="0" x2="170" y2="210" class="grid"/><line x1="204" y1="0" x2="204" y2="210" class="grid"/><line x1="238" y1="0" x2="238" y2="210" class="grid"/><line x1="272" y1="0" x2="272" y2="210" class="grid"/><line x1="306" y1="0" x2="306" y2="210" class="grid"/><line x1="340" y1="0" x2="340" y2="210" class="grid"/><line x1="0" y1="0" x2="340" y2="0" class="grid"/><line x1="0" y1="30" x2="340" y2="30" class="grid"/><line x1="0" y1="60" x2="340" y2="60" class="grid"/><line x1="0" y1="90" x2="340" y2="90" class="grid"/><line x1="0" y1="120" x2="340" y2="120" class="grid"/><line x1="0" y1="150" x2="340" y2="150" class="grid"/><line x1="0" y1="180" x2="340" y2="180" class="grid"/><line x1="0" y1="210" x2="340" y2="210" class="grid"/><path d="M141.4,64.8 L147.5,74.3 L146.9,77.0 L147.2,76.6 L156.7,83.0 L143.3,98.2 L140.5,93.2 L145.8,99.8 L143.3,98.2 L141.9,32.5 L149.9,35.7 L145.8,28.0 L199.5,164.0" fill="none" stroke="var(--tokyo)" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/><line x1="141.4" y1="64.8" x2="136.8" y2="52.2" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="141.4" cy="64.8" r="3.5" fill="var(--tokyo)"/><line x1="147.5" y1="74.3" x2="184.8" y2="87.1" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="147.5" cy="74.3" r="3.5" fill="var(--tokyo)"/><line x1="146.9" y1="77.0" x2="113.4" y2="64.0" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="146.9" cy="77.0" r="3.5" fill="var(--tokyo)"/><line x1="147.2" y1="76.6" x2="169.4" y2="65.9" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="147.2" cy="76.6" r="3.5" fill="var(--tokyo)"/><line x1="156.7" y1="83.0" x2="147.3" y2="79.7" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="156.7" cy="83.0" r="3.5" fill="var(--tokyo)"/><line x1="143.3" y1="98.2" x2="141.5" y2="131.0" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="143.3" cy="98.2" r="3.5" fill="var(--tokyo)"/><line x1="140.5" y1="93.2" x2="116.4" y2="90.2" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="140.5" cy="93.2" r="3.5" fill="var(--tokyo)"/><line x1="145.8" y1="99.8" x2="165.8" y2="105.0" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="145.8" cy="99.8" r="3.5" fill="var(--tokyo)"/><line x1="143.3" y1="98.2" x2="139.2" y2="104.7" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="143.3" cy="98.2" r="3.5" fill="var(--tokyo)"/><line x1="141.9" y1="32.5" x2="124.8" y2="24.7" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="141.9" cy="32.5" r="3.5" fill="var(--tokyo)"/><line x1="149.9" y1="35.7" x2="160.5" y2="40.4" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="149.9" cy="35.7" r="3.5" fill="var(--tokyo)"/><line x1="145.8" y1="28.0" x2="150.4" y2="16.3" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="145.8" cy="28.0" r="3.5" fill="var(--tokyo)"/><circle cx="199.5" cy="164.0" r="3.5" fill="var(--tokyo)"/><circle cx="136.8" cy="52.2" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="136.8" y="56.2" text-anchor="middle" class="mapnum">1</text><circle cx="184.8" cy="87.1" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="184.8" y="91.1" text-anchor="middle" class="mapnum">2</text><circle cx="113.4" cy="64.0" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="113.4" y="68.0" text-anchor="middle" class="mapnum">3</text><circle cx="169.4" cy="65.9" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="169.4" y="69.9" text-anchor="middle" class="mapnum">4</text><circle cx="147.3" cy="79.7" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="147.3" y="83.7" text-anchor="middle" class="mapnum">5</text><circle cx="141.5" cy="131.0" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="141.5" y="135.0" text-anchor="middle" class="mapnum">6</text><circle cx="116.4" cy="90.2" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="116.4" y="94.2" text-anchor="middle" class="mapnum">7</text><circle cx="165.8" cy="105.0" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="165.8" y="109.0" text-anchor="middle" class="mapnum">8</text><circle cx="139.2" cy="104.7" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="139.2" y="108.7" text-anchor="middle" class="mapnum">9</text><circle cx="124.8" cy="24.7" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="124.8" y="28.7" text-anchor="middle" class="mapnum">10</text><circle cx="160.5" cy="40.4" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="160.5" y="44.4" text-anchor="middle" class="mapnum">11</text><circle cx="150.4" cy="16.3" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="150.4" y="20.3" text-anchor="middle" class="mapnum">12</text><rect x="188.5" y="153.0" width="22" height="22" rx="5" fill="var(--tokyo)"/><text x="199.5" y="168.0" text-anchor="middle" class="mapnum hotelnum">H</text><line x1="14" y1="198" x2="103.0" y2="198" class="scale"/><line x1="14" y1="194" x2="14" y2="202" class="scale"/><line x1="103.0" y1="194" x2="103.0" y2="202" class="scale"/><text x="109.0" y="202" class="scalelab">5 km</text><text x="330" y="202" text-anchor="end" class="scalelab">N ↑</text></svg>
+      <p class="maplegend">Numbers are the day's stops; <b>H</b> is where we sleep.</p>
+      <a class="routelink" href="https://www.google.com/maps/dir/?api=1&amp;origin=Meiji%20Jingu&amp;destination=Grand%20Prince%20Hotel%20Shin%20Takanawa&amp;waypoints=Takeshita%20Street%20Harajuku%7CUNIQLO%20Harajuku%20WITH%20HARAJUKU%7CPEANUTS%20Cafe%20SUNNY%20SIDE%20kitchen%20Harajuku%7COmotesando%20Hills%7COotoya%20Shibuya%7CShibuya%20PARCO%7CShibuya%20Sky%7CShibuya%20Scramble%20Crossing%7COmoide%20Yokocho%20Memory%20Lane%20Shinjuku%7CTsunahachi%20Shinjuku%20main%20store%7CGodzilla%20Head%20Shinjuku%20Kabukicho" target="_blank" rel="noopener">Open this day's route in Google Maps</a>
+    </aside>
+  </div>
+</section>
+<section class="day" id="day4" style="--line:var(--kyoto)">
+  <header class="day-head">
+    <p class="date"><span class="dnum">17</span><span class="dmeta">Thursday<br>Dec 17, 2026</span></p>
+    <div class="day-title"><p class="daylabel">Day 4 of 8</p><h3>To Kyoto: Inari &amp; Nishiki</h3><p class="tonight-pill" style="--line:var(--kyoto)"><span>Tonight</span> Our Airbnb, Sensuicho</p></div>
+  </header>
+  <div class="day-grid">
+    <ol class="stops"><li>
+  <span class="num" style="--line:var(--kyoto)">1</span>
+  <div class="stop-body">
+    <p class="when">9:17 AM</p>
+    <h4>Shinkansen from Shinagawa</h4>
+    <p class="note">Booked: train 245, departs Shinagawa 9:17, arrives Kyoto 11:21. Car 3, seats 13C, 13D and 13E. Leave the hotel by 8:50: it&#x27;s a 7-minute walk, and you need a few minutes to find the platform. E is the right-hand window, the Mt. Fuji side; watch for it about 40 minutes out, near Shin-Fuji. Carry-on rollers fit the overhead racks.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Shinagawa%20Station" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">2</span>
+  <div class="stop-body">
+    <p class="when">11:30 AM</p>
+    <h4>Lunch &amp; lockers at Kyoto Station</h4>
+    <p class="note">Lock the rollers in a coin locker and pick up an ekiben (station bento), or eat at the food stalls at the foot of Fushimi Inari. It&#x27;s two stops on the JR Nara line.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Kyoto%20Station" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">3</span>
+  <div class="stop-body">
+    <p class="when">12:30 PM</p>
+    <h4>Fushimi Inari Taisha</h4>
+    <p class="note">Hike past the Yotsutsuji viewpoint to lose the crowd. Allow about 2½ hours, then back to Kyoto Station for the bags.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Fushimi%20Inari%20Taisha" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">4</span>
+  <div class="stop-body">
+    <p class="when">4:00 PM</p>
+    <h4>Check in at the Airbnb</h4>
+    <p class="note">Pick up the rollers at Kyoto Station on the way; the Airbnb is about 15 minutes’ walk from the station. Check-in opens at 4 PM at 136 Sensuicho.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=136%20Sensuicho%2C%20Shimogyo%20Ward%2C%20Kyoto%20600-8338" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">5</span>
+  <div class="stop-body">
+    <p class="when">4:45 PM</p>
+    <h4>Nishiki Market</h4>
+    <p class="note">Moved here from Friday to lighten it. About 20 minutes&#x27; walk or a short taxi from the Airbnb. A quick walk-through of “Kyoto&#x27;s kitchen”: pickles, tamagoyaki, skewers and sweets. Many stalls close between 5 and 6, so head straight here after check-in. The east end comes out a few minutes from Pontocho.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Nishiki%20Market%20Kyoto" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">6</span>
+  <div class="stop-body">
+    <p class="when">6:00 PM</p>
+    <h4>Dinner in Pontocho</h4>
+    <p class="note">Lantern-lit lane along the Kamo River, packed with small restaurants, a few minutes from the end of Nishiki. A taxi home is about 10 minutes.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Pontocho%20Kyoto" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li class="overnight">
+  <span class="num hotel" style="--line:var(--kyoto)">H</span>
+  <div class="stop-body">
+    <p class="when">Overnight</p>
+    <h4>Our Airbnb, Sensuicho</h4>
+    <p class="note">136 Sensuicho, Shimogyo Ward, near Nishi Hongan-ji. Night 1 of 2. Check-in opens at 4 PM.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=136%20Sensuicho%2C%20Shimogyo%20Ward%2C%20Kyoto%20600-8338" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li></ol>
+    <aside class="day-side">
+      <svg class="daymap" viewBox="0 0 340 210" role="img" aria-label="Map of the day's 7 stops, drawn to scale"><line x1="0" y1="0" x2="0" y2="210" class="grid"/><line x1="34" y1="0" x2="34" y2="210" class="grid"/><line x1="68" y1="0" x2="68" y2="210" class="grid"/><line x1="102" y1="0" x2="102" y2="210" class="grid"/><line x1="136" y1="0" x2="136" y2="210" class="grid"/><line x1="170" y1="0" x2="170" y2="210" class="grid"/><line x1="204" y1="0" x2="204" y2="210" class="grid"/><line x1="238" y1="0" x2="238" y2="210" class="grid"/><line x1="272" y1="0" x2="272" y2="210" class="grid"/><line x1="306" y1="0" x2="306" y2="210" class="grid"/><line x1="340" y1="0" x2="340" y2="210" class="grid"/><line x1="0" y1="0" x2="340" y2="0" class="grid"/><line x1="0" y1="30" x2="340" y2="30" class="grid"/><line x1="0" y1="60" x2="340" y2="60" class="grid"/><line x1="0" y1="90" x2="340" y2="90" class="grid"/><line x1="0" y1="120" x2="340" y2="120" class="grid"/><line x1="0" y1="150" x2="340" y2="150" class="grid"/><line x1="0" y1="180" x2="340" y2="180" class="grid"/><line x1="0" y1="210" x2="340" y2="210" class="grid"/><path d="M312.0,67.2 L28.4,123.2 L29.9,124.8 L28.0,122.3 L28.9,121.5 L29.3,121.5 L28.0,122.3" fill="none" stroke="var(--kyoto)" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/><circle cx="312.0" cy="67.2" r="3.5" fill="var(--kyoto)"/><line x1="28.4" y1="123.2" x2="14.0" y2="83.8" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="28.4" cy="123.2" r="3.5" fill="var(--kyoto)"/><line x1="29.9" y1="124.8" x2="44.6" y2="156.8" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="29.9" cy="124.8" r="3.5" fill="var(--kyoto)"/><line x1="28.0" y1="122.3" x2="14.0" y2="131.8" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="28.0" cy="122.3" r="3.5" fill="var(--kyoto)"/><line x1="28.9" y1="121.5" x2="66.0" y2="126.1" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="28.9" cy="121.5" r="3.5" fill="var(--kyoto)"/><line x1="29.3" y1="121.5" x2="26.4" y2="106.7" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="29.3" cy="121.5" r="3.5" fill="var(--kyoto)"/><line x1="28.0" y1="122.3" x2="40.2" y2="130.4" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="28.0" cy="122.3" r="3.5" fill="var(--kyoto)"/><circle cx="312.0" cy="67.2" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="312.0" y="71.2" text-anchor="middle" class="mapnum">1</text><circle cx="14.0" cy="83.8" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="14.0" y="87.8" text-anchor="middle" class="mapnum">2</text><circle cx="44.6" cy="156.8" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="44.6" y="160.8" text-anchor="middle" class="mapnum">3</text><circle cx="14.0" cy="131.8" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="14.0" y="135.8" text-anchor="middle" class="mapnum">4</text><circle cx="66.0" cy="126.1" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="66.0" y="130.1" text-anchor="middle" class="mapnum">5</text><circle cx="26.4" cy="106.7" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="26.4" y="110.7" text-anchor="middle" class="mapnum">6</text><rect x="29.2" y="119.4" width="22" height="22" rx="5" fill="var(--kyoto)"/><text x="40.2" y="134.4" text-anchor="middle" class="mapnum hotelnum">H</text><line x1="14" y1="198" x2="92.4" y2="198" class="scale"/><line x1="14" y1="194" x2="14" y2="202" class="scale"/><line x1="92.4" y1="194" x2="92.4" y2="202" class="scale"/><text x="98.4" y="202" class="scalelab">100 km</text><text x="330" y="202" text-anchor="end" class="scalelab">N ↑</text></svg>
+      <p class="maplegend">Numbers are the day's stops; <b>H</b> is where we sleep.</p>
+      <a class="routelink" href="https://www.google.com/maps/dir/?api=1&amp;origin=Shinagawa%20Station&amp;destination=136%20Sensuicho%2C%20Shimogyo%20Ward%2C%20Kyoto%20600-8338&amp;waypoints=Kyoto%20Station%7CFushimi%20Inari%20Taisha%7C136%20Sensuicho%2C%20Shimogyo%20Ward%2C%20Kyoto%20600-8338%7CNishiki%20Market%20Kyoto%7CPontocho%20Kyoto" target="_blank" rel="noopener">Open this day's route in Google Maps</a>
+    </aside>
+  </div>
+</section>
+<section class="day" id="day5" style="--line:var(--kyoto)">
+  <header class="day-head">
+    <p class="date"><span class="dnum">18</span><span class="dmeta">Friday<br>Dec 18, 2026</span></p>
+    <div class="day-title"><p class="daylabel">Day 5 of 8</p><h3>Pancakes, temples &amp; Gion</h3><p class="tonight-pill" style="--line:var(--kyoto)"><span>Tonight</span> Our Airbnb, Sensuicho</p></div>
+  </header>
+  <div class="day-grid">
+    <ol class="stops"><li>
+  <span class="num" style="--line:var(--kyoto)">1</span>
+  <div class="stop-body">
+    <p class="when">9:00 AM</p>
+    <h4>Kinkaku-ji</h4>
+    <p class="note">The Golden Pavilion, right at opening. Bring cash for tickets.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Kinkaku-ji" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">2</span>
+  <div class="stop-body">
+    <p class="when">10:15 AM</p>
+    <h4>Ryoan-ji</h4>
+    <p class="note">Kyoto&#x27;s famous rock garden, a 20-minute walk away. Sit on the veranda and try to see all 15 stones at once. If the morning runs late, this is the stop to skip.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Ryoan-ji" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">3</span>
+  <div class="stop-body">
+    <p class="when">12:00 PM</p>
+    <h4>Soufflé pancakes at Micasadeco</h4>
+    <p class="note">Lunch. Reviewers who have tried both branches rate this one the best fluffy pancake they have had anywhere. No reservations — expect to queue 30–40 minutes, then 20–30 more while they cook. Portions are big, so two orders between the three of you is plenty. Closes at 5.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Micasadeco%20%26%20Cafe%20Kyoto" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">4</span>
+  <div class="stop-body">
+    <p class="when">2:00 PM</p>
+    <h4>Kiyomizu-dera</h4>
+    <p class="note">Start at the top of the hill. The wooden stage looks out over the city; the temple closes at 6.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Kiyomizu-dera" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">5</span>
+  <div class="stop-body">
+    <p class="when">3:45 PM</p>
+    <h4>Tea ceremony at Camellia Flower</h4>
+    <p class="note">On Ninenzaka, on the way down from the temple. A 45-minute ceremony in a small teahouse: an English-speaking host explains the ritual, then each of you whisks your own matcha with a seasonal sweet. Book a private session for the three of you, or join a shared one.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Camellia%20Flower%20Teahouse%20Kyoto" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">6</span>
+  <div class="stop-body">
+    <p class="when">4:45 PM</p>
+    <h4>Yasaka Shrine</h4>
+    <p class="note">Keep walking downhill through Sannenzaka and the Higashiyama lanes. Sunset is 4:48, so the shrine&#x27;s hanging lanterns will be lit when you arrive. Grounds open around the clock.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Yasaka%20Shrine" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">7</span>
+  <div class="stop-body">
+    <p class="when">5:30 PM</p>
+    <h4>Hanamikoji</h4>
+    <p class="note">Gion&#x27;s old teahouse street, straight out the shrine&#x27;s west gate. You may see a maiko on her way to an appointment (no chasing for photos).</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Hanamikoji%20Gion%20Kyoto" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">8</span>
+  <div class="stop-body">
+    <p class="when">6:00 PM</p>
+    <h4>Gion Shirakawa</h4>
+    <p class="note">Takao&#x27;s favorite stretch of Gion, a few minutes north: canal, willows, old wooden fronts.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Gion%20Shirakawa" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">9</span>
+  <div class="stop-body">
+    <p class="when">7:00 PM</p>
+    <h4>Tofu kaiseki at Tousuiro</h4>
+    <p class="note">Takao strongly recommends it. Kyoto&#x27;s soft spring water makes silky tofu. About 10 minutes&#x27; walk west from Gion Shirakawa, on Kiyamachi. Reservations open only 3 days ahead, no earlier: book on Tue Dec 15 (Japan time), while you&#x27;re still in Tokyo.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Tousuiro%20Kiyamachi%20Kyoto" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li class="overnight">
+  <span class="num hotel" style="--line:var(--kyoto)">H</span>
+  <div class="stop-body">
+    <p class="when">Overnight</p>
+    <h4>Our Airbnb, Sensuicho</h4>
+    <p class="note">136 Sensuicho, Shimogyo Ward, near Nishi Hongan-ji. Night 2 of 2. Check-out is by 11 AM tomorrow.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=136%20Sensuicho%2C%20Shimogyo%20Ward%2C%20Kyoto%20600-8338" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li></ol>
+    <aside class="day-side">
+      <svg class="daymap" viewBox="0 0 340 210" role="img" aria-label="Map of the day's 10 stops, drawn to scale"><line x1="0" y1="0" x2="0" y2="210" class="grid"/><line x1="34" y1="0" x2="34" y2="210" class="grid"/><line x1="68" y1="0" x2="68" y2="210" class="grid"/><line x1="102" y1="0" x2="102" y2="210" class="grid"/><line x1="136" y1="0" x2="136" y2="210" class="grid"/><line x1="170" y1="0" x2="170" y2="210" class="grid"/><line x1="204" y1="0" x2="204" y2="210" class="grid"/><line x1="238" y1="0" x2="238" y2="210" class="grid"/><line x1="272" y1="0" x2="272" y2="210" class="grid"/><line x1="306" y1="0" x2="306" y2="210" class="grid"/><line x1="340" y1="0" x2="340" y2="210" class="grid"/><line x1="0" y1="0" x2="340" y2="0" class="grid"/><line x1="0" y1="30" x2="340" y2="30" class="grid"/><line x1="0" y1="60" x2="340" y2="60" class="grid"/><line x1="0" y1="90" x2="340" y2="90" class="grid"/><line x1="0" y1="120" x2="340" y2="120" class="grid"/><line x1="0" y1="150" x2="340" y2="150" class="grid"/><line x1="0" y1="180" x2="340" y2="180" class="grid"/><line x1="0" y1="210" x2="340" y2="210" class="grid"/><path d="M114.6,28.0 L87.1,42.9 L205.5,129.9 L252.9,164.0 L243.1,152.4 L237.4,136.9 L228.9,136.9 L228.2,130.2 L217.2,127.5 L173.1,160.7" fill="none" stroke="var(--kyoto)" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/><circle cx="114.6" cy="28.0" r="3.5" fill="var(--kyoto)"/><circle cx="87.1" cy="42.9" r="3.5" fill="var(--kyoto)"/><line x1="205.5" y1="129.9" x2="185.5" y2="133.1" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="205.5" cy="129.9" r="3.5" fill="var(--kyoto)"/><line x1="252.9" y1="164.0" x2="261.5" y2="172.1" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="252.9" cy="164.0" r="3.5" fill="var(--kyoto)"/><line x1="243.1" y1="152.4" x2="241.0" y2="155.4" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="243.1" cy="152.4" r="3.5" fill="var(--kyoto)"/><line x1="237.4" y1="136.9" x2="263.2" y2="120.2" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="237.4" cy="136.9" r="3.5" fill="var(--kyoto)"/><line x1="228.9" y1="136.9" x2="214.3" y2="152.1" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="228.9" cy="136.9" r="3.5" fill="var(--kyoto)"/><line x1="228.2" y1="130.2" x2="237.0" y2="119.6" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="228.2" cy="130.2" r="3.5" fill="var(--kyoto)"/><line x1="217.2" y1="127.5" x2="210.7" y2="125.4" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="217.2" cy="127.5" r="3.5" fill="var(--kyoto)"/><circle cx="173.1" cy="160.7" r="3.5" fill="var(--kyoto)"/><circle cx="114.6" cy="28.0" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="114.6" y="32.0" text-anchor="middle" class="mapnum">1</text><circle cx="87.1" cy="42.9" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="87.1" y="46.9" text-anchor="middle" class="mapnum">2</text><circle cx="185.5" cy="133.1" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="185.5" y="137.1" text-anchor="middle" class="mapnum">3</text><circle cx="261.5" cy="172.1" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="261.5" y="176.1" text-anchor="middle" class="mapnum">4</text><circle cx="241.0" cy="155.4" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="241.0" y="159.4" text-anchor="middle" class="mapnum">5</text><circle cx="263.2" cy="120.2" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="263.2" y="124.2" text-anchor="middle" class="mapnum">6</text><circle cx="214.3" cy="152.1" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="214.3" y="156.1" text-anchor="middle" class="mapnum">7</text><circle cx="237.0" cy="119.6" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="237.0" y="123.6" text-anchor="middle" class="mapnum">8</text><circle cx="210.7" cy="125.4" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="210.7" y="129.4" text-anchor="middle" class="mapnum">9</text><rect x="162.1" y="149.7" width="22" height="22" rx="5" fill="var(--kyoto)"/><text x="173.1" y="164.7" text-anchor="middle" class="mapnum hotelnum">H</text><line x1="14" y1="198" x2="68.8" y2="198" class="scale"/><line x1="14" y1="194" x2="14" y2="202" class="scale"/><line x1="68.8" y1="194" x2="68.8" y2="202" class="scale"/><text x="74.8" y="202" class="scalelab">2 km</text><text x="330" y="202" text-anchor="end" class="scalelab">N ↑</text></svg>
+      <p class="maplegend">Numbers are the day's stops; <b>H</b> is where we sleep.</p>
+      <a class="routelink" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kinkaku-ji&amp;destination=136%20Sensuicho%2C%20Shimogyo%20Ward%2C%20Kyoto%20600-8338&amp;waypoints=Ryoan-ji%7CMicasadeco%20%26%20Cafe%20Kyoto%7CKiyomizu-dera%7CCamellia%20Flower%20Teahouse%20Kyoto%7CYasaka%20Shrine%7CHanamikoji%20Gion%20Kyoto%7CGion%20Shirakawa%7CTousuiro%20Kiyamachi%20Kyoto" target="_blank" rel="noopener">Open this day's route in Google Maps</a>
+    </aside>
+  </div>
+</section>
+<section class="day" id="day6" style="--line:var(--kyoto)">
+  <header class="day-head">
+    <p class="date"><span class="dnum">19</span><span class="dmeta">Saturday<br>Dec 19, 2026</span></p>
+    <div class="day-title"><p class="daylabel">Day 6 of 8</p><h3>To Arashiyama</h3><p class="tonight-pill" style="--line:var(--kyoto)"><span>Tonight</span> Our Arashiyama Airbnb</p></div>
+  </header>
+  <div class="day-grid">
+    <ol class="stops"><li>
+  <span class="num" style="--line:var(--kyoto)">1</span>
+  <div class="stop-body">
+    <p class="when">9:30 AM</p>
+    <h4>Slow morning &amp; check out</h4>
+    <p class="note">No rush: check-out is by 11. Pack up and walk or ride to Kyoto Station.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=136%20Sensuicho%2C%20Shimogyo%20Ward%2C%20Kyoto%20600-8338" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">2</span>
+  <div class="stop-body">
+    <p class="when">10:15 AM</p>
+    <h4>JR Sagano line to Saga-Arashiyama</h4>
+    <p class="note">Direct from Kyoto Station, about 15 minutes with no change. Leave the rollers in the coin lockers at Saga-Arashiyama until the 4 PM check-in.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Saga-Arashiyama%20Station" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">3</span>
+  <div class="stop-body">
+    <p class="when">11:00 AM</p>
+    <h4>Tenryu-ji garden</h4>
+    <p class="note">Takao&#x27;s pick: one of Kyoto&#x27;s great gardens, and a 5-minute walk from the station. Going now beats the Saturday afternoon peak.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Tenryu-ji" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">4</span>
+  <div class="stop-body">
+    <p class="when">12:30 PM</p>
+    <h4>Lunch in Arashiyama</h4>
+    <p class="note">Arashiyama is known for yudofu, simmered tofu, or keep it light with noodles.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Arashiyama%20Kyoto" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">5</span>
+  <div class="stop-body">
+    <p class="when">2:00 PM</p>
+    <h4>Giō-ji moss garden</h4>
+    <p class="note">Takao&#x27;s pick: a small thatched temple about 15 minutes&#x27; walk north through the quiet Sagano lanes. Winter moss is less lush but still lovely, and the crowds are gone.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Gio-ji%20Temple%20Kyoto" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">6</span>
+  <div class="stop-body">
+    <p class="when">3:30 PM</p>
+    <h4>Collect bags &amp; walk south</h4>
+    <p class="note">Back past the station for the rollers, then downhill toward the river.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Saga-Arashiyama%20Station" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">7</span>
+  <div class="stop-body">
+    <p class="when">4:00 PM</p>
+    <h4>Check in at the Airbnb</h4>
+    <p class="note">20-16 Arashiyama Nakaoshitacho, on the south bank near Togetsukyo Bridge. Check-in opens at 4 PM.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=20-16%20Arashiyama%20Nakaoshitacho%20Kyoto" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">8</span>
+  <div class="stop-body">
+    <p class="when">4:45 PM</p>
+    <h4>Togetsukyo Bridge at dusk</h4>
+    <p class="note">Steps from the Airbnb. Sunset over the river and hills, once the day-trippers have gone home.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Togetsukyo%20Bridge" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">9</span>
+  <div class="stop-body">
+    <p class="when">5:15 PM</p>
+    <h4>Arashiyama Onsen, Fufu no Yu</h4>
+    <p class="note">A real hot spring, 200 m from the Airbnb. Two indoor baths, an outdoor rotenburo in a small garden, two saunas and a cold plunge, with mountain views from the pools. Separate men and women sides — nude, no swimwear, no mixed bathing, so plan to meet in the lobby after. About ¥1,400 each on a Saturday, towel rental ¥250. Buy at the ticket machine on arrival rather than booking ahead. Go now, before dinner; last entry is 9:30.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Fu%20Fu%20No%20Yu%20Onsen%20Arashiyama" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--kyoto)">10</span>
+  <div class="stop-body">
+    <p class="when">7:00 PM</p>
+    <h4>Chicken hotpot at Toriyone</h4>
+    <p class="note">Kyoto-style mizutaki, the signature here: chicken and vegetables simmered in broth at your table, dipped in ponzu, the shabu-shabu idea without beef. English menu; about ¥5,000 a head à la carte, or an ¥11,000 course built around the hotpot. By Hankyu Matsuo-taisha Station, one stop south of Arashiyama, or a 5-minute taxi from the Airbnb. Book ahead for a Saturday, and ask for the mizutaki when you book. Closed Wednesdays.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Toriyone%20Kyoto%20Arashiyama%20Asatsukicho" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li class="overnight">
+  <span class="num hotel" style="--line:var(--kyoto)">H</span>
+  <div class="stop-body">
+    <p class="when">Overnight</p>
+    <h4>Our Arashiyama Airbnb</h4>
+    <p class="note">20-16 Arashiyama Nakaoshitacho, on the south bank near Togetsukyo Bridge. Last night in Kyoto. Check-in 4 PM, check-out by 10 AM tomorrow, after a dawn walk in the bamboo grove.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=20-16%20Arashiyama%20Nakaoshitacho%20Kyoto" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li></ol>
+    <aside class="day-side">
+      <svg class="daymap" viewBox="0 0 340 210" role="img" aria-label="Map of the day's 11 stops, drawn to scale"><line x1="0" y1="0" x2="0" y2="210" class="grid"/><line x1="34" y1="0" x2="34" y2="210" class="grid"/><line x1="68" y1="0" x2="68" y2="210" class="grid"/><line x1="102" y1="0" x2="102" y2="210" class="grid"/><line x1="136" y1="0" x2="136" y2="210" class="grid"/><line x1="170" y1="0" x2="170" y2="210" class="grid"/><line x1="204" y1="0" x2="204" y2="210" class="grid"/><line x1="238" y1="0" x2="238" y2="210" class="grid"/><line x1="272" y1="0" x2="272" y2="210" class="grid"/><line x1="306" y1="0" x2="306" y2="210" class="grid"/><line x1="340" y1="0" x2="340" y2="210" class="grid"/><line x1="0" y1="0" x2="340" y2="0" class="grid"/><line x1="0" y1="30" x2="340" y2="30" class="grid"/><line x1="0" y1="60" x2="340" y2="60" class="grid"/><line x1="0" y1="90" x2="340" y2="90" class="grid"/><line x1="0" y1="120" x2="340" y2="120" class="grid"/><line x1="0" y1="150" x2="340" y2="150" class="grid"/><line x1="0" y1="180" x2="340" y2="180" class="grid"/><line x1="0" y1="210" x2="340" y2="210" class="grid"/><path d="M312.0,153.4 L66.7,58.2 L42.0,69.9 L54.7,70.7 L28.0,38.6 L66.7,58.2 L65.0,95.0 L55.7,81.6 L63.2,87.4 L83.1,133.8 L65.0,95.0" fill="none" stroke="var(--kyoto)" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/><circle cx="312.0" cy="153.4" r="3.5" fill="var(--kyoto)"/><line x1="66.7" y1="58.2" x2="89.8" y2="39.9" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="66.7" cy="58.2" r="3.5" fill="var(--kyoto)"/><line x1="42.0" y1="69.9" x2="15.2" y2="64.5" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="42.0" cy="69.9" r="3.5" fill="var(--kyoto)"/><line x1="54.7" y1="70.7" x2="38.9" y2="87.1" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="54.7" cy="70.7" r="3.5" fill="var(--kyoto)"/><circle cx="28.0" cy="38.6" r="3.5" fill="var(--kyoto)"/><line x1="66.7" y1="58.2" x2="67.0" y2="52.6" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="66.7" cy="58.2" r="3.5" fill="var(--kyoto)"/><line x1="65.0" y1="95.0" x2="83.6" y2="113.8" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="65.0" cy="95.0" r="3.5" fill="var(--kyoto)"/><line x1="55.7" y1="81.6" x2="41.2" y2="60.5" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="55.7" cy="81.6" r="3.5" fill="var(--kyoto)"/><line x1="63.2" y1="87.4" x2="82.4" y2="87.4" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="63.2" cy="87.4" r="3.5" fill="var(--kyoto)"/><line x1="83.1" y1="133.8" x2="84.7" y2="140.3" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="83.1" cy="133.8" r="3.5" fill="var(--kyoto)"/><line x1="65.0" y1="95.0" x2="59.1" y2="104.6" stroke="var(--kyoto)" stroke-width="1.5"/><circle cx="65.0" cy="95.0" r="3.5" fill="var(--kyoto)"/><circle cx="312.0" cy="153.4" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="312.0" y="157.4" text-anchor="middle" class="mapnum">1</text><circle cx="89.8" cy="39.9" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="89.8" y="43.9" text-anchor="middle" class="mapnum">2</text><circle cx="15.2" cy="64.5" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="15.2" y="68.5" text-anchor="middle" class="mapnum">3</text><circle cx="38.9" cy="87.1" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="38.9" y="91.1" text-anchor="middle" class="mapnum">4</text><circle cx="28.1" cy="37.7" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="28.1" y="41.7" text-anchor="middle" class="mapnum">5</text><circle cx="67.0" cy="52.6" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="67.0" y="56.6" text-anchor="middle" class="mapnum">6</text><circle cx="83.6" cy="113.8" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="83.6" y="117.8" text-anchor="middle" class="mapnum">7</text><circle cx="41.2" cy="60.5" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="41.2" y="64.5" text-anchor="middle" class="mapnum">8</text><circle cx="82.4" cy="87.4" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="82.4" y="91.4" text-anchor="middle" class="mapnum">9</text><circle cx="84.7" cy="140.3" r="10" fill="var(--bg)" stroke="var(--kyoto)" stroke-width="2.5"/><text x="84.7" y="144.3" text-anchor="middle" class="mapnum">10</text><rect x="48.1" y="93.6" width="22" height="22" rx="5" fill="var(--kyoto)"/><text x="59.1" y="108.6" text-anchor="middle" class="mapnum hotelnum">H</text><line x1="14" y1="198" x2="89.3" y2="198" class="scale"/><line x1="14" y1="194" x2="14" y2="202" class="scale"/><line x1="89.3" y1="194" x2="89.3" y2="202" class="scale"/><text x="95.3" y="202" class="scalelab">2 km</text><text x="330" y="202" text-anchor="end" class="scalelab">N ↑</text></svg>
+      <p class="maplegend">Numbers are the day's stops; <b>H</b> is where we sleep.</p>
+      <a class="routelink" href="https://www.google.com/maps/dir/?api=1&amp;origin=136%20Sensuicho%2C%20Shimogyo%20Ward%2C%20Kyoto%20600-8338&amp;destination=20-16%20Arashiyama%20Nakaoshitacho%20Kyoto&amp;waypoints=Saga-Arashiyama%20Station%7CTenryu-ji%7CArashiyama%20Kyoto%7CGio-ji%20Temple%20Kyoto%7CSaga-Arashiyama%20Station%7C20-16%20Arashiyama%20Nakaoshitacho%20Kyoto%7CTogetsukyo%20Bridge%7CFu%20Fu%20No%20Yu%20Onsen%20Arashiyama%7CToriyone%20Kyoto%20Arashiyama%20Asatsukicho" target="_blank" rel="noopener">Open this day's route in Google Maps</a>
+    </aside>
+  </div>
+</section>
+<section class="day" id="day7" style="--line:var(--tokyo)">
+  <header class="day-head">
+    <p class="date"><span class="dnum">20</span><span class="dmeta">Sunday<br>Dec 20, 2026</span></p>
+    <div class="day-title"><p class="daylabel">Day 7 of 8</p><h3>Bamboo at dawn, back to Tokyo</h3><p class="tonight-pill" style="--line:var(--tokyo)"><span>Tonight</span> Grand Prince Hotel Shin Takanawa</p></div>
+  </header>
+  <div class="day-grid">
+    <ol class="stops"><li>
+  <span class="num" style="--line:var(--tokyo)">1</span>
+  <div class="stop-body">
+    <p class="when">7:30 AM</p>
+    <h4>Arashiyama bamboo grove</h4>
+    <p class="note">Takao&#x27;s pick. About 20 minutes&#x27; walk across Togetsukyo Bridge; leave around 7:10. At this hour it&#x27;s nearly empty. Two options while you&#x27;re up early. At the far end of the grove the path climbs into Kameyama Park, a free hillside lookout over the Hozu river gorge, about 10 minutes on. Or Iwatayama Monkey Park, around the corner from the Airbnb: about 120 wild macaques and a view over all of Kyoto, at the top of a 20-minute uphill trail (¥800 adults, cash only). It opens at 9, though, and with the 11:01 train booked it doesn&#x27;t fit this morning unless you move to a later train in smartEX (changes are free before departure).</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Arashiyama%20Bamboo%20Forest" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">2</span>
+  <div class="stop-body">
+    <p class="when">8:45 AM</p>
+    <h4>Breakfast at MUKU</h4>
+    <p class="note">On your Airbnb&#x27;s own street, inside YADO Arashiyama. Rice cooked in a traditional clay okudo stove with small plates built around several kinds of dashi, about ¥4,000 a head. Opens at 7; book a table on TableCheck. Leave by 9:40 to pack up for the 10 AM check-out.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=MUKU%20Arashiyama%20YADO%20Arashiyama" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">3</span>
+  <div class="stop-body">
+    <p class="when">9:45 AM</p>
+    <h4>Check out &amp; train to Kyoto Station</h4>
+    <p class="note">Check-out is by 10 AM. Aim to be at Kyoto Station by about 10:40 for the 11:01. A taxi (about 30 minutes) is easiest with rollers, or walk across the bridge to JR Saga-Arashiyama (about 20 minutes) for a 15-minute train.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Saga-Arashiyama%20Station" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">4</span>
+  <div class="stop-body">
+    <p class="when">11:01 AM</p>
+    <h4>Shinkansen to Shinagawa</h4>
+    <p class="note">Booked: JR Tokai train 12, departs Kyoto 11:01, arrives Shinagawa 1:08. Car 13, seats 5C, 5D and 5E. E is the Fuji window, on the left going east; watch for it about an hour and a half out, around Shin-Fuji. The seats swivel to face forward but stay on the same side of the car, so E is the Fuji side both ways.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Kyoto%20Station" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">5</span>
+  <div class="stop-body">
+    <p class="when">1:30 PM</p>
+    <h4>Drop bags at the hotel</h4>
+    <p class="note">A 7-minute walk from Shinagawa Station. Leave the rollers at the front desk (check-in is usually 3 PM), grab a quick lunch at the station, and ride to Kamiyacho for Azabudai Hills, about 20 minutes.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Grand%20Prince%20Hotel%20Shin%20Takanawa" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">6</span>
+  <div class="stop-body">
+    <p class="when">3:30 PM</p>
+    <h4>teamLab Borderless</h4>
+    <p class="note">Takao&#x27;s pick. Immersive digital art at Azabudai Hills. Book the 3:30 PM timed slot; there is no re-entry, so plan to stay about two hours.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=teamLab%20Borderless%20Azabudai%20Hills" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">7</span>
+  <div class="stop-body">
+    <p class="when">5:45 PM</p>
+    <h4>Keyakizaka lights &amp; Christmas market</h4>
+    <p class="note">Ten minutes&#x27; walk from Azabudai. The whole slope is strung with blue and white lights (5–10 PM), with Tokyo Tower framed at the bottom. Next to it, the Roppongi Hills Christmas Market fills Oyane Plaza with German-style wooden huts, mulled wine, sausages and ornaments (11 AM–9 PM, free, through Dec 25).</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Roppongi%20Hills%20Oyane%20Plaza" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">8</span>
+  <div class="stop-body">
+    <p class="when">7:00 PM</p>
+    <h4>Dinner at Gonpachi, Nishi-Azabu</h4>
+    <p class="note">A break from sushi: a big, lively izakaya in a timber-beamed, Edo-style hall, the one said to have inspired the restaurant fight in Kill Bill. Yakitori, handmade soba, tempura and small plates to share. About 10–15 minutes&#x27; walk from Roppongi Hills; book ahead. Or skip the reservation and graze the Christmas market instead. Back at the hotel by about 9:30, where the bags are waiting.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Gonpachi%20Nishi-Azabu" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li class="overnight">
+  <span class="num hotel" style="--line:var(--tokyo)">H</span>
+  <div class="stop-body">
+    <p class="when">Overnight</p>
+    <h4>Grand Prince Hotel Shin Takanawa</h4>
+    <p class="note">Shinagawa, a 7-minute walk from the station. Last night. Haneda is 15–20 minutes away on the Keikyu line from Shinagawa.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Grand%20Prince%20Hotel%20Shin%20Takanawa" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li></ol>
+    <aside class="day-side">
+      <svg class="daymap" viewBox="0 0 340 210" role="img" aria-label="Map of the day's 9 stops, drawn to scale"><line x1="0" y1="0" x2="0" y2="210" class="grid"/><line x1="34" y1="0" x2="34" y2="210" class="grid"/><line x1="68" y1="0" x2="68" y2="210" class="grid"/><line x1="102" y1="0" x2="102" y2="210" class="grid"/><line x1="136" y1="0" x2="136" y2="210" class="grid"/><line x1="170" y1="0" x2="170" y2="210" class="grid"/><line x1="204" y1="0" x2="204" y2="210" class="grid"/><line x1="238" y1="0" x2="238" y2="210" class="grid"/><line x1="272" y1="0" x2="272" y2="210" class="grid"/><line x1="306" y1="0" x2="306" y2="210" class="grid"/><line x1="340" y1="0" x2="340" y2="210" class="grid"/><line x1="0" y1="0" x2="340" y2="0" class="grid"/><line x1="0" y1="30" x2="340" y2="30" class="grid"/><line x1="0" y1="60" x2="340" y2="60" class="grid"/><line x1="0" y1="90" x2="340" y2="90" class="grid"/><line x1="0" y1="120" x2="340" y2="120" class="grid"/><line x1="0" y1="150" x2="340" y2="150" class="grid"/><line x1="0" y1="180" x2="340" y2="180" class="grid"/><line x1="0" y1="210" x2="340" y2="210" class="grid"/><path d="M28.0,122.2 L28.6,122.8 L28.7,122.1 L34.1,124.9 L311.7,70.1 L312.0,67.1 L311.2,67.2 L310.8,67.2 L311.7,70.1" fill="none" stroke="var(--tokyo)" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/><line x1="28.0" y1="122.2" x2="14.0" y2="97.5" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="28.0" cy="122.2" r="3.5" fill="var(--tokyo)"/><line x1="28.6" y1="122.8" x2="50.2" y2="148.7" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="28.6" cy="122.8" r="3.5" fill="var(--tokyo)"/><line x1="28.7" y1="122.1" x2="19.2" y2="123.5" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="28.7" cy="122.1" r="3.5" fill="var(--tokyo)"/><line x1="34.1" y1="124.9" x2="46.1" y2="122.1" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="34.1" cy="124.9" r="3.5" fill="var(--tokyo)"/><line x1="311.7" y1="70.1" x2="315.1" y2="100.7" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="311.7" cy="70.1" r="3.5" fill="var(--tokyo)"/><line x1="312.0" y1="67.1" x2="324.1" y2="32.4" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="312.0" cy="67.1" r="3.5" fill="var(--tokyo)"/><line x1="311.2" y1="67.2" x2="292.7" y2="82.2" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="311.2" cy="67.2" r="3.5" fill="var(--tokyo)"/><line x1="310.8" y1="67.2" x2="305.7" y2="52.2" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="310.8" cy="67.2" r="3.5" fill="var(--tokyo)"/><line x1="311.7" y1="70.1" x2="319.7" y2="74.2" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="311.7" cy="70.1" r="3.5" fill="var(--tokyo)"/><circle cx="14.0" cy="97.5" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="14.0" y="101.5" text-anchor="middle" class="mapnum">1</text><circle cx="50.2" cy="148.7" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="50.2" y="152.7" text-anchor="middle" class="mapnum">2</text><circle cx="19.2" cy="123.5" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="19.2" y="127.5" text-anchor="middle" class="mapnum">3</text><circle cx="46.1" cy="122.1" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="46.1" y="126.1" text-anchor="middle" class="mapnum">4</text><circle cx="315.1" cy="100.7" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="315.1" y="104.7" text-anchor="middle" class="mapnum">5</text><circle cx="324.1" cy="32.4" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="324.1" y="36.4" text-anchor="middle" class="mapnum">6</text><circle cx="292.7" cy="82.2" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="292.7" y="86.2" text-anchor="middle" class="mapnum">7</text><circle cx="305.7" cy="52.2" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="305.7" y="56.2" text-anchor="middle" class="mapnum">8</text><rect x="308.7" y="63.2" width="22" height="22" rx="5" fill="var(--tokyo)"/><text x="319.7" y="78.2" text-anchor="middle" class="mapnum hotelnum">H</text><line x1="14" y1="198" x2="91.1" y2="198" class="scale"/><line x1="14" y1="194" x2="14" y2="202" class="scale"/><line x1="91.1" y1="194" x2="91.1" y2="202" class="scale"/><text x="97.1" y="202" class="scalelab">100 km</text><text x="330" y="202" text-anchor="end" class="scalelab">N ↑</text></svg>
+      <p class="maplegend">Numbers are the day's stops; <b>H</b> is where we sleep.</p>
+      <a class="routelink" href="https://www.google.com/maps/dir/?api=1&amp;origin=Arashiyama%20Bamboo%20Forest&amp;destination=Grand%20Prince%20Hotel%20Shin%20Takanawa&amp;waypoints=MUKU%20Arashiyama%20YADO%20Arashiyama%7CSaga-Arashiyama%20Station%7CKyoto%20Station%7CGrand%20Prince%20Hotel%20Shin%20Takanawa%7CteamLab%20Borderless%20Azabudai%20Hills%7CRoppongi%20Hills%20Oyane%20Plaza%7CGonpachi%20Nishi-Azabu" target="_blank" rel="noopener">Open this day's route in Google Maps</a>
+    </aside>
+  </div>
+</section>
+<section class="day" id="day8" style="--line:var(--tokyo)">
+  <header class="day-head">
+    <p class="date"><span class="dnum">21</span><span class="dmeta">Monday<br>Dec 21, 2026</span></p>
+    <div class="day-title"><p class="daylabel">Day 8 of 8</p><h3>Morning, then home</h3><p class="tonight-pill" style="--line:var(--tokyo)"><span>Tonight</span> Flight home</p></div>
+  </header>
+  <div class="day-grid">
+    <ol class="stops"><li>
+  <span class="num" style="--line:var(--tokyo)">1</span>
+  <div class="stop-body">
+    <p class="when">10:00 AM</p>
+    <h4>Check out, bags at the front desk</h4>
+    <p class="note">Three ways to spend the morning. The easy one stays close: everything below is within a 15-minute walk. Feeling good? Swap Sengaku-ji and lunch for a trip across town instead: Nihonbashi&#x27;s Mitsukoshi and Takashimaya basement food halls (open 10) for edible gifts, then lunch at Tokyo Ramen Street under Tokyo Station, about 20 minutes each way. Or a last long soak: Tokyo Toyosu Manyo Club, a big modern onsen next to Toyosu Market, with five kinds of baths on each side (one open-air, filled with Hakone-Yugawara spring water) and a rooftop footbath over Tokyo Bay that the whole family can share fully clothed. About ¥3,850 a head plus ¥150 bath tax; the onsite restaurants cover lunch. About 40 minutes each way (JR to Shimbashi, then the Yurikamome to Shijo-mae), or a 20-minute taxi. Soak from about 10:45 to 12:30, then taxi back. Whichever you choose, be back for the bags by 1:30.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Grand%20Prince%20Hotel%20Shin%20Takanawa" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">2</span>
+  <div class="stop-body">
+    <p class="when">10:30 AM</p>
+    <h4>Sengaku-ji</h4>
+    <p class="note">A small temple about 15 minutes&#x27; walk north, and the resting place of the 47 ronin, the masterless samurai of Japan&#x27;s most retold revenge story. Visitors still light incense at their graves. The grounds are free; the little museum charges a few hundred yen.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Sengakuji%20Temple%20Tokyo" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">3</span>
+  <div class="stop-body">
+    <p class="when">12:00 PM</p>
+    <h4>Lunch &amp; last gifts at Shinagawa Station</h4>
+    <p class="note">The station is full of food: ecute inside the gates for sweets and boxed gifts, and restaurant floors around the Takanawa exit. Then walk back for the bags.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=ecute%20Shinagawa" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">4</span>
+  <div class="stop-body">
+    <p class="when">1:45 PM</p>
+    <h4>To Haneda</h4>
+    <p class="note">Keikyu line from Shinagawa, about 15–20 minutes to the airport, arriving around 2 PM with plenty of margin for a 4:50 PM international departure.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Haneda%20Airport%20Terminal%203" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li><li>
+  <span class="num" style="--line:var(--tokyo)">5</span>
+  <div class="stop-body">
+    <p class="when">2:15 PM</p>
+    <h4>Mirumi check at Tsutaya</h4>
+    <p class="note">Second chance at Mirumi: Haneda&#x27;s Tsutaya bookstore, Terminal 2, 4th floor, international departures, before security, open 7 AM–8 PM. If your flight leaves from Terminal 3, a free shuttle bus links the terminals; allow an extra half hour. Ask staff.</p>
+    <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=HANEDA%20Terminal%20TSUTAYA%20BOOKS%20Terminal%202" target="_blank" rel="noopener">Photos &amp; map</a>
+  </div>
+</li></ol>
+    <aside class="day-side">
+      <svg class="daymap" viewBox="0 0 340 210" role="img" aria-label="Map of the day's 5 stops, drawn to scale"><line x1="0" y1="0" x2="0" y2="210" class="grid"/><line x1="34" y1="0" x2="34" y2="210" class="grid"/><line x1="68" y1="0" x2="68" y2="210" class="grid"/><line x1="102" y1="0" x2="102" y2="210" class="grid"/><line x1="136" y1="0" x2="136" y2="210" class="grid"/><line x1="170" y1="0" x2="170" y2="210" class="grid"/><line x1="204" y1="0" x2="204" y2="210" class="grid"/><line x1="238" y1="0" x2="238" y2="210" class="grid"/><line x1="272" y1="0" x2="272" y2="210" class="grid"/><line x1="306" y1="0" x2="306" y2="210" class="grid"/><line x1="340" y1="0" x2="340" y2="210" class="grid"/><line x1="0" y1="0" x2="340" y2="0" class="grid"/><line x1="0" y1="30" x2="340" y2="30" class="grid"/><line x1="0" y1="60" x2="340" y2="60" class="grid"/><line x1="0" y1="90" x2="340" y2="90" class="grid"/><line x1="0" y1="120" x2="340" y2="120" class="grid"/><line x1="0" y1="150" x2="340" y2="150" class="grid"/><line x1="0" y1="180" x2="340" y2="180" class="grid"/><line x1="0" y1="210" x2="340" y2="210" class="grid"/><path d="M136.8,46.1 L139.7,28.0 L140.8,42.6 L192.1,164.0 L203.2,162.0" fill="none" stroke="var(--tokyo)" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/><line x1="136.8" y1="46.1" x2="130.3" y2="59.3" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="136.8" cy="46.1" r="3.5" fill="var(--tokyo)"/><line x1="139.7" y1="28.0" x2="137.3" y2="17.0" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="139.7" cy="28.0" r="3.5" fill="var(--tokyo)"/><line x1="140.8" y1="42.6" x2="149.6" y2="40.4" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="140.8" cy="42.6" r="3.5" fill="var(--tokyo)"/><line x1="192.1" y1="164.0" x2="184.4" y2="165.4" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="192.1" cy="164.0" r="3.5" fill="var(--tokyo)"/><line x1="203.2" y1="162.0" x2="210.9" y2="160.6" stroke="var(--tokyo)" stroke-width="1.5"/><circle cx="203.2" cy="162.0" r="3.5" fill="var(--tokyo)"/><circle cx="130.3" cy="59.3" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="130.3" y="63.3" text-anchor="middle" class="mapnum">1</text><circle cx="137.3" cy="17.0" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="137.3" y="21.0" text-anchor="middle" class="mapnum">2</text><circle cx="149.6" cy="40.4" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="149.6" y="44.4" text-anchor="middle" class="mapnum">3</text><circle cx="184.4" cy="165.4" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="184.4" y="169.4" text-anchor="middle" class="mapnum">4</text><circle cx="210.9" cy="160.6" r="10" fill="var(--bg)" stroke="var(--tokyo)" stroke-width="2.5"/><text x="210.9" y="164.6" text-anchor="middle" class="mapnum">5</text><line x1="14" y1="198" x2="83.1" y2="198" class="scale"/><line x1="14" y1="194" x2="14" y2="202" class="scale"/><line x1="83.1" y1="194" x2="83.1" y2="202" class="scale"/><text x="89.1" y="202" class="scalelab">5 km</text><text x="330" y="202" text-anchor="end" class="scalelab">N ↑</text></svg>
+      <p class="maplegend">Numbers are the day's stops.</p>
+      <a class="routelink" href="https://www.google.com/maps/dir/?api=1&amp;origin=Grand%20Prince%20Hotel%20Shin%20Takanawa&amp;destination=HANEDA%20Terminal%20TSUTAYA%20BOOKS%20Terminal%202&amp;waypoints=Sengakuji%20Temple%20Tokyo%7Cecute%20Shinagawa%7CHaneda%20Airport%20Terminal%203" target="_blank" rel="noopener">Open this day's route in Google Maps</a>
+    </aside>
+  </div>
+</section>
+
+<section class="hotels" id="stay" aria-labelledby="stay-h">
+  <h2 id="stay-h">Where we’re staying</h2>
+  <p class="lede">All booked: one hotel in Tokyo and two Airbnbs in Kyoto.</p>
+  <div class="hcity" style="--line:var(--tokyo)">
+  <div class="hcity-head"><h3>Tokyo</h3><p>Dec 14–17 and Dec 20. All four nights in Shinagawa: 15–20 minutes from Haneda, and the Shinkansen stops here.</p></div>
+  <div class="hgrid"><article class="hotel is-pick">
+  <span class="pick">Booked, Dec 14–17 &amp; 20</span><h4>Grand Prince Hotel Shin Takanawa</h4><p class="area">Shinagawa, 7 minutes from the station</p>
+  <p>Best value of the Shinagawa hotels, with a Japanese garden on the grounds. The Superior Corner Twin is 39 m² with two twin beds plus a sofa bed, so it truly sleeps three.</p><p class="know">Booked. Superior Corner Twin: 39 m², two twin beds plus a sofa bed.</p>
+  <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=Grand%20Prince%20Hotel%20Shin%20Takanawa" target="_blank" rel="noopener">Photos &amp; map</a>
+  
+</article></div>
+</div><div class="hcity" style="--line:var(--kyoto)">
+  <div class="hcity-head"><h3>Kyoto</h3><p>Dec 17–20. Two nights in central Kyoto, then one night in Arashiyama.</p></div>
+  <div class="hgrid"><article class="hotel is-pick">
+  <span class="pick">Booked</span><h4>Our Airbnb</h4><p class="area">136 Sensuicho, Dec 17–19</p>
+  <p>Two nights in Shimogyo, near Nishi Hongan-ji temple: about 15 minutes’ walk to Kyoto Station and 20 to Nishiki Market, with Gojo subway station 8 minutes away.</p><p class="know">Check in after 4 PM on the 17th, check out by 11 AM on the 19th.</p>
+  <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=136%20Sensuicho%2C%20Shimogyo%20Ward%2C%20Kyoto%20600-8338" target="_blank" rel="noopener">Photos &amp; map</a>
+  
+</article><article class="hotel is-pick">
+  <span class="pick">Booked</span><h4>Our Arashiyama Airbnb</h4><p class="area">20-16 Arashiyama Nakaoshitacho, Dec 19–20</p>
+  <p>One night by Togetsukyo Bridge, so we see Arashiyama quiet in the evening and walk to the bamboo grove at dawn, about 20 minutes away.</p><p class="know">Check in at 4 PM on the 19th, check out by 10 AM on the 20th.</p>
+  <a class="plink" href="https://www.google.com/maps/search/?api=1&amp;query=20-16%20Arashiyama%20Nakaoshitacho%20Kyoto" target="_blank" rel="noopener">Photos &amp; map</a>
+  
+</article></div>
+</div>
+</section>
+
+<section class="notes" aria-label="Trip notes">
+  <div>
+    <h2>Where we're staying</h2>
+    <p><b>Grand Prince Hotel Shin Takanawa</b> in Shinagawa for every Tokyo night (Dec 14–17 and 20), <b>our Airbnb</b> in central Kyoto (Dec 17–19, booked), and an <b>Airbnb in Arashiyama</b> by Togetsukyo Bridge (Dec 19, booked). <a href="#stay">See the details</a>.</p>
+  </div>
+  <div>
+    <h2>Bookings &amp; reminders</h2>
+    <ol>
+      <li>Shibuya Sky sunset slot (Wed) — book Sat Dec 12, before we fly</li>
+      <li>1899 Ochanomizu, 6:30 PM (Tue) — reserve once we’re in Japan</li>
+      <li>Camellia Flower tea ceremony, 3:45 PM (Fri)</li>
+      <li>Tousuiro tofu kaiseki, 7:00 PM (Fri) — reserve Tue Dec 15, 3 days ahead, no earlier</li>
+      <li>Toriyone chicken hotpot, 7 PM (Sat)</li>
+      <li>teamLab Borderless, 3:30 PM slot, and Gonpachi, 7 PM (Sun)</li>
+      <li>Shinkansen to Kyoto, train 245, 9:17 AM (Thu) — booked, car 3, seats 13C–E</li>
+      <li>Shinkansen back to Tokyo, train 12, 11:01 AM (Sun) — booked, car 13, seats 5C–E</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Good to know</h2>
+    <p><b>Trains:</b> Suica cards on our phones cover subways and local trains.</p>
+    <p><b>Luggage:</b> Each of us has a carry-on roller and a backpack, so everything comes with us on the trains; rollers fit the Shinkansen overhead racks. Before a 4 PM check-in, we use station coin lockers: Kyoto Station on Thursday, Hankyu Arashiyama on Saturday.</p>
+    <p><b>Recommended by our friend Takao:</b> Kagurazaka, the Kiriko workshop, Ootoya set meals, Gion Shirakawa, Tenryu-ji, Giō-ji, Nishiki Market, Tousuiro and Sushi Iwa (swapped for Gonpachi on our last night).</p>
+  </div>
+</section>
+<p class="foot">Maps are drawn to scale from each stop's location; tap any "Photos &amp; map" link for pictures and directions in Google Maps.</p>
+</div>
+
+</body></html>
